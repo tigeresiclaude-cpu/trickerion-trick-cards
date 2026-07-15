@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/*
+  Trickerion "Legends of Illusion" theme.
+  Art Nouveau + Victorian steampunk: deep charcoal, aged parchment, antique gold,
+  crimson & muted teal accents, drawn from the real game's trick-card art.
+*/
+:root {
+  /* Backgrounds */
+  --tk-ink:        #14110d;
+  --tk-ink-2:      #1c1712;
+  --tk-panel:      #211a13;
+  --tk-parchment:  #e8dcc0;
+  --tk-parchment-2:#d8c69f;
+
+  /* Gold / brass */
+  --tk-gold:       #c8a24c;
+  --tk-gold-bright:#e7c979;
+  --tk-gold-deep:  #8a6a2c;
+
+  /* Accents */
+  --tk-crimson:    #7c2b28;
+  --tk-teal:       #2f4f45;
+
+  /* Category colours (from the game) */
+  --tk-mechanical: #b0642c; /* orange-brown (wood/brass) */
+  --tk-optical:    #2f8f88; /* teal */
+  --tk-spiritual:  #4e8a4a; /* green */
+  --tk-escape:     #8f897c; /* stone grey / white */
+
+  /* Component tier frames */
+  --tk-tier-basic:    #c9b183;
+  --tk-tier-advanced: #d08a3c;
+  --tk-tier-superior: #a83f38;
+
+  --tk-text:       #ece3d0;
+  --tk-text-dim:   #b6a888;
+
+  --tk-serif: "Cinzel", "Times New Roman", serif;
+  --tk-body:  "EB Garamond", Georgia, serif;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--tk-text);
+  font-family: var(--tk-body);
+  /* Layered radial glow + vignette over a deep charcoal base */
+  background-color: var(--tk-ink);
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(200,162,76,0.10), transparent 60%),
+    radial-gradient(900px 900px at 50% 120%, rgba(47,79,69,0.18), transparent 60%),
+    linear-gradient(180deg, var(--tk-ink-2), var(--tk-ink));
+  background-attachment: fixed;
+}
+
+/* Filigree texture overlay — subtle art-nouveau dot/curve grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(200,162,76,0.05) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(200,162,76,0.04) 0 1px, transparent 2px);
+  background-size: 46px 46px, 62px 62px;
+}
+#root { position: relative; z-index: 1; }
+
+/* Gold heading utility */
+.tk-logo {
+  font-family: var(--tk-serif);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: linear-gradient(180deg, var(--tk-gold-bright) 0%, var(--tk-gold) 45%, var(--tk-gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+.tk-serif { font-family: var(--tk-serif); }
+
+/* Reusable brass control surface */
+.tk-panel {
+  background: linear-gradient(180deg, rgba(40,32,22,0.96), rgba(24,19,14,0.96));
+  border: 1px solid rgba(200,162,76,0.28);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(231,201,121,0.08);
+}
+
+/* Filigree divider */
+.tk-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--tk-gold-deep) 20%, var(--tk-gold) 50%, var(--tk-gold-deep) 80%, transparent);
+  opacity: 0.6;
+}
+
+/* Focus ring for accessibility */
+.tk-focus:focus-visible {
+  outline: 2px solid var(--tk-gold-bright);
+  outline-offset: 2px;
+}
+
+@keyframes tk-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes tk-pop-in { from { opacity: 0; transform: scale(0.94) } to { opacity: 1; transform: scale(1) } }
+.tk-fade-in { animation: tk-fade-in 0.18s ease-out both; }
+.tk-pop-in { animation: tk-pop-in 0.2s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+
+/* Thin gold scrollbars where scrollable */
+* { scrollbar-width: thin; scrollbar-color: var(--tk-gold-deep) transparent; }
